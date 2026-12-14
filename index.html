@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWASTIK TUITORIALS - Board Exam Countdown</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #0f172a, #312e81, #4c1d95);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 100%;
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-size: 1.6em;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  .tagline {
+    font-size: 0.9em;
+    color: #c4b5fd;
+    margin-bottom: 30px;
+    font-style: italic;
+  }
+
+  .label {
+    font-size: 1em;
+    color: #a5b4fc;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  #days {
+    font-size: 7em;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(180deg, #fbbf24, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sub {
+    font-size: 1.3em;
+    color: #e2e8f0;
+    margin: 5px 0 20px;
+  }
+
+  .exam-date {
+    font-size: 0.95em;
+    color: #94a3b8;
+    margin-bottom: 20px;
+  }
+
+  .quote {
+    font-size: 1.1em;
+    color: #fde68a;
+    margin-top: 10px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .footer {
+    margin-top: 30px;
+    font-size: 0.85em;
+    color: #64748b;
+  }
+
+  /* for very small screens */
+  @media (max-width: 400px) {
+    #days { font-size: 5em; }
+    .card { padding: 25px 18px; }
+    .logo { font-size: 1.3em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">स्वस्तिक &nbsp;SWASTIK TUITORIALS</div>
+  <div class="tagline">— Shaping Bright Futures —</div>
+
+  <div class="label">Days to Go</div>
+  <div id="days">--</div>
+  <div class="sub">until Board Exams</div>
+  <div class="exam-date">📅 25 January 2027</div>
+
+  <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+
+  <div class="quote">
+    "हार नहीं मानूंगा, रार नहीं ठानूंगा,<br>
+    मंज़िल पाने तक, चैन से नहीं बैठूंगा।" 🔥
+  </div>
+</div>
+
+<div class="footer">© SWASTIK TUITORIALS | Stay Focused. Stay Ahead.</div>
+
+<script>
+  // 👇 CHANGE THIS DATE to your actual exam date (year, month-1, day)
+  const examDate = new Date(2027, 0, 25); // 25 January 2027
+
+  function update() {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const diff = Math.ceil((examDate - now) / (1000 * 60 * 60 * 24));
+    const el = document.getElementById("days");
+    if (diff > 0) {
+      el.textContent = diff;
+    } else if (diff === 0) {
+      el.textContent = "🎉";
+      document.querySelector(".sub").textContent = "Exams Start Today!";
+    } else {
+      el.textContent = "✅";
+      document.querySelector(".sub").textContent = "Exams Done!";
+    }
+  }
+
+  update();
+  setInterval(update, 60000);
+</script>
+
+</body>
+</html>
